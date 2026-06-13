@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Data (raw/interim are gitignored; processed parquet is small enough to keep optional)
+data/raw/
+data/interim/
+
+# Generated frontend data sidecars
+web/public/data/*.json
+
+# Next.js / Node
+web/node_modules/
+web/.next/
+web/out/
+web/.turbo/
+node_modules/
+
+# Env / OS
+.env
+.env.local
+.DS_Store
+Thumbs.db
