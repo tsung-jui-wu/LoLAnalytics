@@ -19,6 +19,10 @@ web/out/
 web/.turbo/
 node_modules/
 
+# Project docs kept local, not tracked
+CLAUDE.md
+PROJECT_PLAN.md
+
 # Env / OS
 .env
 .env.local
