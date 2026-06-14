@@ -28,3 +28,8 @@ PROJECT_PLAN.md
 .env.local
 .DS_Store
 Thumbs.db
+
+# add to .gitignore
+graphify-out/cost.json
+graphify-out/cache/
+.graphify*

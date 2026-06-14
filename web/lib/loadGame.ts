@@ -1,17 +1,14 @@
 /**
- * Data-shaping layer: fetch a game's JSON sidecar and index its events by second so the
- * scrubber can grab a snapshot in O(1).
+ * Data-shaping for the single-game scrubber: fetch a game's events from the API and index them
+ * by second so the scrubber can grab a snapshot in O(1).
  */
 
+import { fetchGameEvents } from "@/lib/api";
 import type { GameData, GameEvent } from "@/types/position-event";
 
-/** Fetch `web/public/data/<gameId>.json`. */
-export async function loadGame(gameId: string): Promise<GameData> {
-  const res = await fetch(`/data/${gameId}.json`, { cache: "force-cache" });
-  if (!res.ok) {
-    throw new Error(`Failed to load game "${gameId}": ${res.status} ${res.statusText}`);
-  }
-  return (await res.json()) as GameData;
+/** Fetch one game's events via the serve layer (`GET /api/games/{id}/events`). */
+export function loadGame(gameId: string): Promise<GameData> {
+  return fetchGameEvents(gameId);
 }
 
 /**

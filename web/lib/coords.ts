@@ -7,6 +7,8 @@
  * that conversion happens on the frontend.
  */
 
+import type { Side } from "@/types/position-event";
+
 export interface Pixel {
   px: number;
   py: number;
@@ -22,8 +24,8 @@ export function frac(f: number, size: number): number {
   return f * size;
 }
 
-/** Team accent colors used for champion dots and the legend. */
-export const TEAM_COLOR: Record<"blue" | "red", string> = {
+/** Side accent colors used for champion dots and the legend. */
+export const SIDE_COLOR: Record<Side, string> = {
   blue: "#3b82f6",
   red: "#ef4444",
 };
